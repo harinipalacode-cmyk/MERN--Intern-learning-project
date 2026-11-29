@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Music Status Checker</title>
+</head>
+<body style="background-color: rgb(225, 255, 193); color: rgb(26, 3, 3);">
+
+    <h1>Spotify Music Checker</h1>
+    <h3 class="csbs">Shuba</h3>
+    <h3 class="csbs">Latha</h3>
+    <h3 class="csbs">Mala</h3>
+    <button id="btn">click</button>
+    <h4 id="hello">button color changed</h4>
+    <button id="btn1">click</button>
+    <h5 id="text"></h5>
+
+    <script>
+        let ele=document.querySelectorAll("h3")
+       
+        for(let i=0;i<ele.length;i++){
+            ele[i].style.color="green";
+        }
+        let element= document.getElementById("btn")
+        element.addEventListener("click",()=>{
+           document.getElementById("hello").style.color="red"
+        })
+        let elem = document.getElementById("btn1")
+        elem.addEventListener("dblclick",()=>{
+            document.getElementById("text").innerHTML="Hi Hello"
+        })
+    </script>
+   
+
+</body>
+</html>
