@@ -1,54 +1,77 @@
-import Student from "../model/Student.js ";  // importing from different folder, hence we use this [..]
+import Student from "../model/Student.js";
 
-//get all student
-export const getStudents = async(req,res)=>{
+// GET all students
+export const getStudents = async (req, res) => {
+  try {
     const students = await Student.find();
-    res.json(students);
+    res.status(200).json(students);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
 
-}
-
-// get single student
-export const addStudent = async(req,res)=>{
-    const student = await Student.insertOne(req.body);
+// POST - Add student
+export const addStudent = async (req, res) => {
+  try {
+    const student = await Student.create(req.body);
     res.status(201).json(student);
-}
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
 
-//get one student data
-export const getStudent = async(req,res)=>{
-   const student = await Student.findById(req.params.id);
-   if(!student){
-     return res.status(404).json({
-        "message":"student not found"
-       })
-   }
-    res.status(200).json(student);
-}
+// GET one student
+export const getStudent = async (req, res) => {
+  try {
+    const student = await Student.findById(req.params.id);
 
-//update student 
-export const updateStudent = async(req,res)=>{
-   const student = await Student.findByIdAndUpdate(
-    req.params.id,req.body
-   )
-
-   if(!student){
-    return  res.status(404).json({
-        "message":"Student not found"
-    })
-   }
-   res.status(201).json(student);
-}
-
-//delete one student
-export const deleteStudent = async(req,res)=>{
-    const student =await Student.findByIdAndDelete(
-        req.params.id
-    )
-
-    if(!student){
-        return res.status(404).json({
-             "message":"Student not found"
-        })
+    if (!student) {
+      return res.status(404).json({
+        message: "Student not found"
+      });
     }
 
-    res.status(200).json(student);
-}
+      res.status(200).json(student);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+// PUT - Update student
+export const updateStudent = async (req, res) => {
+  try {
+    const student = await Student.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+
+    if (!student) {
+      return res.status(404).json({
+        message: "Student not found"
+      });
+    }
+  res.status(200).json(student);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
+
+// DELETE student
+export const deleteStudent = async (req, res) => {
+  try {
+    const student = await Student.findByIdAndDelete(req.params.id);
+
+    if (!student) {
+      return res.status(404).json({
+        message: "Student not found"
+      });
+    }
+
+    res.status(200).json({
+      message: "Deleted successfully"
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};

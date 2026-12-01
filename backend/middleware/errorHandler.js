@@ -1,11 +1,11 @@
 
 const errorHandler = (error,req,res,next) => {
   console.log(error.message);
-  const statusCode = error.message || 500;
+  const statusCode = error.statusCode || 500;
 
   res.status(statusCode).json({
-    "message":error.message|| "Internal server error",
-    "success":false
+    message: error.message || "Internal server error",
+    success: false
   })
 }
 

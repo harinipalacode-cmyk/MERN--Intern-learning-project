@@ -1,109 +1,221 @@
-import  { React,useState } from 'react';
-import axios from 'axios'
+import React,{ useState, useEffect } from "react";
+import {
+    getStudents,
+    addStudent,
+    updateStudent,
+    deleteStudent
+} from "../services/StudentApi";
 
-const allowedDomain = "https://jsonplaceholder.typicode.com";
+function Student() {
+    const [students,setStudents] =useState([]);
+    const [formData, setFormData] = useState({
+        name:"",
+        email:"",
+        department:"",
+        age:""
+    });
 
-const api = axios.create({
-    baseURL: allowedDomain
-})
+    const [editId, setEditId] = useState(null);
 
-//domain whitelisting
-api.interceptors.request.use((config) => {
-    const url = new URL(config.url, config.baseURL)
-
-    if (url.origin !== allowedDomain) {
-        throw new Error("Request to unallowed domain blocked")
-    }
-
-    return config;
-});
-
-const Students = () => {
-    const [students, setStudents] = useState([]);
-    const [name, setName] = useState("");
-    const [email,setEmail] = useState("");
-
-    //get students
-    const getstudents = async () => {
-        try {
-            const response = await api.get("/users");
-            setStudents(response.data);
-        } catch (error) {
-            console.error("Error fetching students:", error);
+    const fetchStudents = async() => {
+        try{
+            const data = await getStudents();
+            setStudents(data);
+        }catch(error){
+            console.log("Error fetching students:",error);
         }
     };
 
-    //add students
+    useEffect(() => {
+        let active = true;
 
-    const addStudent = async () => {
-        try {
-            const response = await api.post("/users", { name:name ,email:email });
-            setStudents([...students, response.data]);
-            setName("");
-            setEmail("");
-        } catch (error) {
-            console.error("Error adding student:", error);
+        getStudents()
+            .then((data) => {
+                if (active) setStudents(data);
+            })
+            .catch((error) => {
+                console.log("Error fetching students:", error);
+            });
+
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    //Handle input changes
+
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
+    };
+    
+    //POST - Add student
+    //PUT - Update student
+    const handleSubmit = async(e) => {
+        e.preventDefault();
+        try{
+            const studentData = {
+                ...formData,
+                age: Number(formData.age)
+            };
+
+            if(editId){
+                await updateStudent(editId,studentData);        //updating the existing student details
+                    alert("Student updated successfully");
+            }else{
+                    await addStudent(studentData);
+                    alert("Student added successfully");              // adding a new student == updating 
+             }                                                        //   an id which does not exist
+
+             setFormData({
+                name:"",
+                email:"",
+                department:"",
+                age:""
+             });
+            
+             fetchStudents();
+        }
+        catch(error){
+            console.log("Error submitting student data:",error);
         }
     };
+  
+       // Cancel Update
 
-    //update students
-    const updateStudents = async (id) => {
-        try {
-            const response = await api.put(`/users/${id}`, {name:name,email:email});
-             setStudents(
-              students.map((student) =>
-                student.id === id ? response.data : student
-             ))
-        } catch (error) {
-            console.error("Error updating student:", error);    
-        }   
-      };
+    const handleCancel = () => {
+        setEditId(null);
+        setFormData({
+            name:"",
+            email:"",
+            department:"",
+            age:""
+        });
+    };
 
-      const editStudent = (student) => {
-        setName(student.name);
-        setEmail(student.email);
-      }
-    return (
-        <div>
-            <p className=" bg-yellow-500 text-black p-2 rounded">Student data</p>
-            <button className="mt-3 bg-black text-white p-2 rounded" onClick={getstudents}>Get Students</button>
-            <br></br> 
-            <input 
-                type="text"
-                placeholder="Enter name"
-                value={name}
-                onChange={(e)=>{setName(e.target.value)}}
-            />
-             <input
-                type="email"
-                placeholder="Enter email"
-                value={email}
-                onChange={(e)=>{setEmail(e.target.value)}}
-            />    
-            <br/><br/>    
-            <ul>
-                {
-                    students.map((student) => (
-                        <li key={student.id}>
-                          {student.id}-{student.name} - {student.email}
+    //Edit student
 
-                          <br/>
-                          <button onClick = {()=>setName(student.name) & setEmail(student.email)}>edit</button>
+    const handleEdit = (student)=>{
+        setFormData({
+            name:student.name,
+            email: student.email,
+            department: student.department,
+            age: student.age
+        });
+        setEditId(student._id);
+    };
 
-                          <br/>
-                            <button onClick={()=>updateStudents(student.id) }>update</button>
+     // DELETE - Delete student
 
-                        </li>                                              
-                    ))
-                }
-            </ul>
-            <br/>
+     const handleDelete= async (id) => {
+        try{
+            await deleteStudent(id);
+            alert("Student deleted successfully");
+
+            fetchStudents();
+        }catch(error){
+            console.log(error);
+            alert("Error deleting student");
+        }
+     }
+
+
+    return(
+        <div style={{padding: "30px"}}>
+        
+           <h1>Student Management System</h1>
+
+           <h2>
+              {editId ? "Update Student" : "Add Student"}
+           </h2>
+
+           <form onSubmit={handleSubmit}>
+               <input 
+                   type="text"
+                   name = "name"
+                   placeholder = "Enter Name"
+                   value ={formData.name}
+                   onChange = {handleChange}
+                   required
+                />
+                <br/><br/>
+
+                <input 
+                   type="email"
+                   name="email"
+                   placeholder = "Enter Email"
+                   value = {formData.email}
+                   onChange = {handleChange}
+                   required
+                />
+                <br/><br/>
+
+                <input 
+                   type="text"
+                   name = "department"
+                   placeholder="Enter Department"
+                   value = {formData.department}
+                   onChange = {handleChange}
+                   required
+                />
+                <br/><br/>
+
+                <input 
+                   type="number"
+                   name="age"
+                   placeholder = "Enter Age"
+                   value = {formData.age}
+                   onChange = {handleChange}
+                   required
+                />
+                <br/><br/>
+
+                <button type="submit">
+                    {editId ? "Update student":"Add student"}
+                </button>
+        
+                {editId && (
+                    <button type = "button" onClick = {handleCancel}> Cancel</button>
+                )}
+
+           </form>
            
-             {/* <button className="mt-3 bg-blue-500 text-white p-2 rounded" onClick={addStudent}>Add Student</button>
-           <button className="mt-3 bg-green-500 text-white p-2 rounded text-center" onClick={() => updateStudent( 2,{ name: name, email: email })}>Update Student</button> */}
+           <hr />
+
+           <h2>Student List</h2>
+
+           <table border="1" cellPadding="10">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Age</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {students.map((student)=> (
+                        <tr key={student._id}>
+                            <td>{student.name}</td>
+                            <td>{student.email}</td>
+                            <td>{student.department}</td>
+                            <td>{student.age}</td>
+                            <td>
+                                <button onClick={() => handleEdit(student)}>Edit</button>
+                                <button onClick={() => handleDelete(student._id)}>Delete</button>
+                            </td>
+                        </tr>    
+                    )  )}
+                </tbody>
+            </table>
 
         </div>
-    )
+    );
+
 }
 
-export default Students
+export default Student;
