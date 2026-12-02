@@ -1,18 +1,53 @@
+
 import express from "express";
+
 import {
     getStudents,
     addStudent,
     getStudent,
     updateStudent,
-    deleteStudent
+    deleteStudent,
+    registerStudent
 } from "../controller/studentController.js ";
+
 import validateSchema from "../middleware/validateSchema.js";
+import upload from "../middleware/upload.js";
+import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
+
 
 const router = express.Router();
-router.get("/",getStudents);
-router.post("/",validateSchema,addStudent);
-router.get("/:id",getStudent);
-router.put("/:id",updateStudent);
-router.delete("/:id",deleteStudent);
+
+router.get("/", getStudents);
+
+router.post("/", upload.single("file"), validateSchema, addStudent);
+
+router.get("/:id", getStudent);
+
+router.put("/:id",validateSchema, updateStudent);
+
+router.delete("/:id", deleteStudent);
+
+router.post("/register",registerStudent);
+
+router.post("/upload", upload.single("file"), async (req, res) => {
+    if (!req.file) {
+        return res.status(400).json({
+            message: "No file uploaded"
+        });
+    }
+
+    try {
+        const result = await uploadToCloudinary(req.file.buffer);
+        return res.status(200).json({
+            message: "File uploaded successfully",
+            imageUrl: result.secure_url,
+            imagePublicId: result.public_id
+        });
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message || "Cloudinary upload failed"
+        });
+    }
+});
 
 export default router;

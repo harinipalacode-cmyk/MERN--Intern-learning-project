@@ -16,6 +16,8 @@ function Student() {
     });
 
     const [editId, setEditId] = useState(null);
+    const [imageFile, setImageFile] = useState(null);
+    const [imageInputKey, setImageInputKey] = useState(0);
 
     const fetchStudents = async() => {
         try{
@@ -65,7 +67,14 @@ function Student() {
                 await updateStudent(editId,studentData);        //updating the existing student details
                     alert("Student updated successfully");
             }else{
-                    await addStudent(studentData);
+                    const multipartData = new FormData();
+                    Object.entries(studentData).forEach(([key, value]) => {
+                        multipartData.append(key, value);
+                    });
+                    if(imageFile){
+                        multipartData.append("file", imageFile);
+                    }
+                    await addStudent(multipartData);
                     alert("Student added successfully");              // adding a new student == updating 
              }                                                        //   an id which does not exist
 
@@ -75,11 +84,14 @@ function Student() {
                 department:"",
                 age:""
              });
+             setImageFile(null);
+             setImageInputKey((key) => key + 1);
             
              fetchStudents();
         }
         catch(error){
             console.log("Error submitting student data:",error);
+            alert(error.response?.data?.message || "Error submitting student data");
         }
     };
   
@@ -93,6 +105,8 @@ function Student() {
             department:"",
             age:""
         });
+        setImageFile(null);
+        setImageInputKey((key) => key + 1);
     };
 
     //Edit student
@@ -104,6 +118,8 @@ function Student() {
             department: student.department,
             age: student.age
         });
+        setImageFile(null);
+        setImageInputKey((key) => key + 1);
         setEditId(student._id);
     };
 
@@ -171,6 +187,18 @@ function Student() {
                    required
                 />
                 <br/><br/>
+
+                {!editId && (
+                    <>
+                        <input
+                            key={imageInputKey}
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => setImageFile(e.target.files?.[0] ?? null)}
+                        />
+                        <br/><br/>
+                    </>
+                )}
 
                 <button type="submit">
                     {editId ? "Update student":"Add student"}

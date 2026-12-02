@@ -26,6 +26,27 @@ const studentSchema = new mongoose.Schema({
         min:18,
         max:50,
         required:true
+    },
+
+    imageUrl:{
+        type:String,
+        default:""
+    },
+
+    imagePublicId:{
+        type:String,
+        default:""
+    },
+
+    password:{
+        type:String,
+        select:false
+    },
+
+    role:{
+        type:String,
+        enum:["admin","student"],
+        default:"student"
     }
   
 })

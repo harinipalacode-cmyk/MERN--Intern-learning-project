@@ -12,6 +12,7 @@ import Crash from './pages/Crash'
 import { Route } from 'react-router-dom'
 import { Routes } from 'react-router-dom'
 import ErrorBoundary from './components/ErrorBoundary'
+import Register from './pages/Register'
 
 const App = () => {
   
@@ -27,6 +28,7 @@ const App = () => {
            <Route path="/student" element={<Students/>}/>
            <Route path="/setting" element={<Settings/>}/>
            <Route path="/crash" element={<Crash/>}/>
+           <Route path="/register" element={<Register/>}/>
         </Routes>
         </ErrorBoundary>
         <Counter/> 

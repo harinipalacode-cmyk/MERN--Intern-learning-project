@@ -1,4 +1,24 @@
 import Student from "../model/Student.js";
+import bcrypt from "bcryptjs";
+import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
+
+const emailAlreadyRegistered = async (email) => {
+  if (typeof email !== "string" || !email.trim()) {
+    return false;
+  }
+
+  return Boolean(await Student.exists({ email: email.trim().toLowerCase() }));
+};
+
+const handleWriteError = (res, error, fallbackStatus = 500) => {
+  if (error.code === 11000) {
+    return res.status(409).json({
+      message: "This email address is already in use. Use a different email or edit the existing student."
+    });
+  }
+
+  return res.status(fallbackStatus).json({ message: error.message });
+};
 
 // GET all students
 export const getStudents = async (req, res) => {
@@ -12,11 +32,42 @@ export const getStudents = async (req, res) => {
 
 // POST - Add student
 export const addStudent = async (req, res) => {
-  try {
-    const student = await Student.create(req.body);
-    res.status(201).json(student);
-  } catch (err) {
-    res.status(400).json({ message: err.message });
+  try{
+    if(await emailAlreadyRegistered(req.body.email)){
+      return res.status(409).json({
+        message: "This email address is already in use. Use a different email or edit the existing student."
+      });
+    }
+
+    let imageUrl="";
+    let imagePublicId="";
+
+    if(req.file){
+      const result = await uploadToCloudinary(req.file.buffer);
+      imageUrl  = result.secure_url;
+      imagePublicId = result.public_id;
+    }
+     const student = await Student.create({
+       name: req.body.name,
+       email: req.body.email,
+       department:req.body.department,
+       age: req.body.age,
+       imageUrl: imageUrl,
+       imagePublicId: imagePublicId
+     });
+
+     if(!student){
+        return res.status(400).json({
+            message:"Failed to create student"
+        });
+     }else{
+      return res.status(201).json({
+        message: "Student created successfully",
+        student: student
+      });
+     }
+  }catch(error){
+      handleWriteError(res, error);
   }
 };
 
@@ -53,7 +104,7 @@ export const updateStudent = async (req, res) => {
     }
   res.status(200).json(student);
   } catch (err) {
-    res.status(400).json({ message: err.message });
+    handleWriteError(res, err, 400);
   }
 };
 
@@ -73,5 +124,39 @@ export const deleteStudent = async (req, res) => {
     });
   } catch (err) {
     res.status(500).json({ message: err.message });
+  }
+};
+
+//REGISTER Students
+
+export const registerStudent = async(req,res)=>{
+  try{
+    if(typeof req.body.password !== "string" || req.body.password.length === 0){
+      return res.status(400).json({message:"Password is required"});
+    }
+
+    if(await emailAlreadyRegistered(req.body.email)){
+      return res.status(409).json({
+        message: "This email address is already in use. Use a different email or edit the existing student."
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(
+      req.body.password,10);
+
+    const student = await Student.create({
+      name:req.body.name,
+      email:req.body.email,
+      department:req.body.department,
+      age:req.body.age,
+      password:hashedPassword,
+      role:"student"
+    });
+
+    res.status(201).json({
+      message:"Registration successful"
+    });
+  }catch(error){
+    handleWriteError(res, error);
   }
 };
