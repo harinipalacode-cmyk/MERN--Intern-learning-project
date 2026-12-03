@@ -36,3 +36,13 @@ export const registerStudent = async(student)=>{
     const response = await axios.post(`${API_URL}/register`,student);
     return response.data;
 }
+
+export const loginStudent = async (student) => {
+    const response = await axios.post(`${API_URL}/login`,student,{withCredentials:true});
+    return response.data;
+};
+
+export const getProfile = async() => {
+    const response = await axios.get(`${API_URL}/profile`,{withCredentials:true});
+    return response.data;
+}

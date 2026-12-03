@@ -1,5 +1,6 @@
 import Student from "../model/Student.js";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
 
 const emailAlreadyRegistered = async (email) => {
@@ -144,12 +145,22 @@ export const registerStudent = async(req,res)=>{
     const hashedPassword = await bcrypt.hash(
       req.body.password,10);
 
+    let imageUrl = "";
+    let imagePublicId = "";
+    if(req.file){
+      const result = await uploadToCloudinary(req.file.buffer);
+      imageUrl = result.secure_url;
+      imagePublicId = result.public_id;
+    }
+
     const student = await Student.create({
       name:req.body.name,
       email:req.body.email,
       department:req.body.department,
       age:req.body.age,
       password:hashedPassword,
+      imageUrl,
+      imagePublicId,
       role:"student"
     });
 
@@ -158,5 +169,92 @@ export const registerStudent = async(req,res)=>{
     });
   }catch(error){
     handleWriteError(res, error);
+  }
+};
+
+//LOGIN - Student
+
+
+export const loginStudent = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    if (typeof email !== "string" || typeof password !== "string" || !email.trim() || !password) {
+      return res.status(400).json({
+        message: "Email and password are required"
+      });
+    }
+
+    const student = await Student.findOne({
+      email: email.trim().toLowerCase()
+    }).select("+password");
+
+    if (!student) {
+      return res.status(401).json({
+        message: "Invalid email or password"
+      });
+    }
+
+    const isMatch = await bcrypt.compare(
+      password,
+      student.password
+    );
+
+    if (!isMatch) {
+      return res.status(401).json({
+        message: "Invalid email or password"
+      });
+    }
+    
+    const token = jwt.sign(
+      {id: student._id,
+      name: student.name,
+      role: student.role },
+      process.env.JWT_SECRET,
+      {expiresIn: "1d"}
+    );
+
+    res.cookie("token",token,{
+      httpOnly: true,
+      secure:process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge:24 * 60 * 60 * 1000
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Login successful"
+    });
+
+  } catch (error) {
+    console.log("Login error:", error);
+
+    return res.status(500).json({
+      message: "Login failed",
+      error: error.message
+    });
+  }
+};
+
+// LOGOUT- student
+
+
+
+// GET PROFILE - student profile
+
+export const getProfile = async (req,res) => {
+  try{
+    const student = await Student.findById(
+      req.user.id
+    ).select("-password");
+
+    res.json({
+      success:true,
+      student
+    });
+  }catch(error){
+    res.status(500).json({
+      message: error.message
+    });
   }
 };

@@ -10,6 +10,7 @@ const Sidebar = () => {
       <Link to="/setting" className="mt-3">Settings</Link>
       <Link to="/crash" className="mt-3">Crash Test</Link>
       <Link to="/register" className="mt-3">Register</Link>
+      <Link to="/login" className="mt-3">Login</Link>
     </div>
   )
 }

@@ -1,12 +1,15 @@
 import { useState } from "react";
-import { addStudent } from "../services/StudentApi";
+import { registerStudent } from "../services/StudentApi";
+import { useNavigate } from "react-router-dom";
 
 function Register() {
+    const navigate = useNavigate();
     const [form, setForm] = useState({
         name: "",
         email: "",
         department: "",
-        age: ""
+        age: "",
+        password:""
     });
     const [file, setFile] = useState(null);
 
@@ -28,8 +31,9 @@ function Register() {
         }
 
         try {
-            await addStudent(formData);
-            alert("Registration successful!");
+            await registerStudent(formData);
+            alert("Registration successful! Please log in.");
+            navigate("/login");
         } catch (error) {
             alert(error.response?.data?.message || "Registration failed");
         }
@@ -42,6 +46,7 @@ function Register() {
                 <input name="email" placeholder="Email" onChange={handleChange} required />
                 <input name="department" placeholder="Department" onChange={handleChange} required />
                 <input name="age" placeholder="Age" onChange={handleChange} required />
+                <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
                 <input
                     name="file"
                     type="file"
