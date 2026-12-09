@@ -10,7 +10,7 @@ import Students from "./components/Students";
 import Settings from "./components/Settings";
 import Crash from "./pages/Crash";
 import Register from "./pages/Register";
-import Login from "./pages/Login";
+import Login from "./pages/login";
 import Chatbot from "./components/chatbot";
 import ScorePage from "./components/ScorePage";
 import UserInput from "./components/UserInput";
