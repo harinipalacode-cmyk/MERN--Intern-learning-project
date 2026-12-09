@@ -19,3 +19,5 @@ export const uploadToCloudinary = (buffer) => {
         Readable.from([buffer]).pipe(uploadStream);
     });
 };
+
+export default uploadToCloudinary;

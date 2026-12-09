@@ -2,12 +2,43 @@ import { Link } from 'react-router-dom'
 
 const Navbar = () => {
   return (
-    <nav className="bg-blue-500 text-2x p-4 text-white flex flex-row justify-between items-center">
-        <h1 className="text-xl font-bold">student Management System</h1>
-        <Link to="/home" className="mt-3">Home</Link>
-        <Link to="/scorepage" className="mt-3">ScorePage</Link>
-        <Link to="/attendencepage" className="mt-3">AttendencePage</Link>
-        
+    <nav className="bg-violet-800 text-white px-6 py-4 shadow-lg">
+
+      <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+
+        {/* Logo / Title */}
+        <h1 className="text-xl md:text-2xl font-bold">
+          🎓 Student Management System
+        </h1>
+
+        {/* Navigation Links */}
+        <div className="flex flex-wrap justify-center items-center gap-6">
+
+          <Link
+            to="/home"
+            className="hover:text-violet-200 font-medium transition duration-300"
+          >
+            Home
+          </Link>
+
+          <Link
+            to="/scorepage"
+            className="hover:text-violet-200 font-medium transition duration-300"
+          >
+            Score Page
+          </Link>
+
+          <Link
+            to="/attendencepage"
+            className="hover:text-violet-200 font-medium transition duration-300"
+          >
+            Attendance
+          </Link>
+
+        </div>
+
+      </div>
+
     </nav>
   )
 }

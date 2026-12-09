@@ -1,33 +1,34 @@
+
 import jwt from "jsonwebtoken";
 
-const authMiddleware = (req,res,next) => {
+const authMiddleware = (req, res, next) => {
 
-     // get token from cookie
+    // Get token from cookie
+    const token = req.cookies?.token;
 
-     const token = req.cookies.token;
-
-     if(!token){
+    if (!token) {
         return res.status(401).json({
             message: "Please login first"
         });
-     }
+    }
 
-     try{
-        // verify JWT  the token
+    try {
+        // Verify JWT token
         const decoded = jwt.verify(
             token,
-            process.env.JWT_SECRET 
+            process.env.JWT_SECRET
         );
 
-        // store the student information
-
+        // Store student information
         req.user = decoded;
 
         next();
-     }catch(error){
-        res.status(401).json({
-            message:"Invalid token"
+
+    } catch (error) {
+        return res.status(401).json({
+            message: "Invalid token"
         });
-     }
+    }
 };
+
 export default authMiddleware;

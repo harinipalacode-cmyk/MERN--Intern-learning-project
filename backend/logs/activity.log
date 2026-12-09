@@ -1,0 +1,52 @@
+{"level":"info","message":"Student registered","studentId":"6b16d9e51bdc30592948a1ac","timestamp":"2026-12-07T16:08:07.315Z"}
+{"level":"info","message":"Student registered","studentId":"6b16da031bdc30592948a1ad","timestamp":"2026-12-07T16:08:36.251Z"}
+{"level":"info","message":"Student registered","studentId":"6b16dbae20a5b232da691029","timestamp":"2026-12-07T16:15:43.837Z"}
+{"level":"info","message":"Student registered","studentId":"6b16dd4e24dfea22e2b261ab","timestamp":"2026-12-07T16:22:39.422Z"}
+{"level":"info","message":"Student logged in","studentId":"6b16dd4e24dfea22e2b261ab","timestamp":"2026-12-07T16:22:47.547Z"}
+{"level":"info","message":"Student logged in","studentId":"6b12477a44f5f763eef7151f","timestamp":"2026-12-08T07:36:47.528Z"}
+{"level":"info","message":"Student logged in","studentId":"6b12477a44f5f763eef7151f","timestamp":"2026-12-08T07:38:58.459Z"}
+{"level":"info","message":"Student added","studentId":"6b17b412eceded04bb3bae6b","timestamp":"2026-12-08T07:38:58.764Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-08T09:33:49.653Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-08T09:49:18.613Z"}
+{"level":"info","message":"Student added","studentId":"6b17d29eb2e1bc41bd5f707f","timestamp":"2026-12-08T09:49:18.755Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-08T09:52:31.065Z"}
+{"level":"info","message":"Student added","studentId":"6b17d35fc5940184383b629a","timestamp":"2026-12-08T09:52:31.194Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-08T10:07:57.081Z"}
+{"level":"info","message":"Student added","studentId":"6b17d6fd36ecedc7adec5614","timestamp":"2026-12-08T10:07:57.204Z"}
+{"level":"info","message":"Student added","studentId":"6b17d6fd36ecedc7adec5615","timestamp":"2026-12-08T10:07:57.297Z"}
+{"error":"Cast to ObjectId failed for value \"`${studentId}`\" (type string) at path \"_id\" for model \"Student\"","level":"error","message":"Error updating student","timestamp":"2026-12-08T10:07:57.308Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-08T10:12:19.515Z"}
+{"level":"info","message":"Student added","studentId":"6b17d803fc0c65c4fb21b994","timestamp":"2026-12-08T10:12:19.640Z"}
+{"level":"info","message":"Student added","studentId":"6b17d803fc0c65c4fb21b995","timestamp":"2026-12-08T10:12:19.738Z"}
+{"level":"info","message":"Student updated","studentId":"6b17d803fc0c65c4fb21b995","timestamp":"2026-12-08T10:12:19.790Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-08T10:33:15.518Z"}
+{"level":"info","message":"Student added","studentId":"6b17dceb0032f949a2857d90","timestamp":"2026-12-08T10:33:15.688Z"}
+{"level":"info","message":"Student added","studentId":"6b17dceb0032f949a2857d91","timestamp":"2026-12-08T10:33:15.813Z"}
+{"level":"info","message":"Student updated","studentId":"6b17dceb0032f949a2857d91","timestamp":"2026-12-08T10:33:15.826Z"}
+{"level":"info","message":"Student added","studentId":"6b17dceb0032f949a2857d92","timestamp":"2026-12-08T10:33:15.924Z"}
+{"level":"info","message":"Student updated","studentId":"6b17dceb0032f949a2857d92","timestamp":"2026-12-08T10:33:15.930Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T03:26:32.275Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T03:26:32.562Z"}
+{"level":"info","message":"Student registered","studentId":"6b18e4c57d03a1bde902221c","timestamp":"2026-12-09T05:19:02.115Z"}
+{"level":"info","message":"Student logged in","studentId":"6b18e4c57d03a1bde902221c","timestamp":"2026-12-09T05:19:09.804Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T05:19:36.819Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T05:19:37.184Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T05:20:00.482Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T05:20:04.475Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T05:29:59.894Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T05:30:01.043Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T05:30:08.929Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T05:30:09.529Z"}
+{"level":"info","message":"Student logged in","studentId":"6b12477a44f5f763eef7151f","timestamp":"2026-12-09T05:32:49.231Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T05:32:56.865Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T05:32:57.810Z"}
+{"level":"info","message":"Student updated","studentId":"6b0ee7f67de94c7b9b0e8364","timestamp":"2026-12-09T05:33:13.268Z"}
+{"level":"info","message":"All students fetched","timestamp":"2026-12-09T05:33:16.836Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:38:27.934Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:38:47.924Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:38:57.949Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:39:05.056Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:58:26.413Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:58:46.433Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T06:03:39.113Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T06:03:59.129Z"}

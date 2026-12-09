@@ -1,17 +1,31 @@
 
-import path from "path";
+import path from "node:path";
 import multer from "multer";
 
 const storage = multer.memoryStorage();
 
 const fileFilter = (req, file, cb) => {
 
-    const allowed = ['.jpeg', '.png', '.gif', '.jpg', '.webp', '.avif'];
+    const allowed = [
+        ".jpeg",
+        ".jpg",
+        ".png",
+        ".gif",
+        ".webp",
+        ".avif"
+    ];
 
-    if (file.mimetype.startsWith("image/") && allowed.includes(path.extname(file.originalname).toLowerCase())) {
+    const extension = path.extname(file.originalname).toLowerCase();
+
+    if (
+        file.mimetype.startsWith("image/") &&
+        allowed.includes(extension)
+    ) {
         cb(null, true);
     } else {
-        cb(new Error('Only JPEG, PNG, GIF, WebP, and AVIF images are allowed'), false);
+        cb(new Error(
+            "Only JPEG, PNG, GIF, WebP and AVIF images are allowed"
+        ));
     }
 };
 

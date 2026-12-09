@@ -1,48 +1,60 @@
 import axios from "axios";
-const API_URL = "http://localhost:5000/api/students"; 
 
-//GET - get all students
+// Backend API URL
+const API_URL = `${import.meta.env.VITE_API_URL}/api/students`;
 
+// Create Axios instance
+const API = axios.create({
+    baseURL: API_URL,
+    withCredentials: true
+});
+
+// GET all students
 export const getStudents = async () => {
-    const response = await axios.get(API_URL);
-    return response.data;
-}
+    try {
+        const response = await API.get("/");
+        console.log("GET Students Response:", response.data);
+        return response.data;
+    } catch (error) {
+        console.log("GET Students Error:", error.response?.data || error.message);
+        throw error;
+    }
+};
 
-//POST - add students
-
+// POST - Add student
 export const addStudent = async (student) => {
-    const response = await axios.post(API_URL,student);
+    const response = await API.post("/", student);
     return response.data;
 };
 
-
-//PUT - Update student
-
-export const updateStudent = async (id,student) => {
-    const response = await axios.put(`${API_URL}/${id}`,student);
+// PUT - Update student
+export const updateStudent = async (id, student) => {
+    const response = await API.put(`/${id}`, student);
     return response.data;
 };
 
-// DELETE - Delete student
-
-export const deleteStudent = async (id)=>{
-  const response = await axios.delete(`${API_URL}/${id}`);
-  return response.data;
-}
-
-//REGISTER student
-
-export const registerStudent = async(student)=>{
-    const response = await axios.post(`${API_URL}/register`,student);
+// DELETE student
+export const deleteStudent = async (id) => {
+    const response = await API.delete(`/${id}`);
     return response.data;
-}
+};
 
+// REGISTER student
+export const registerStudent = async (student) => {
+    const response = await API.post("/register", student);
+    return response.data;
+};
+
+// LOGIN student
 export const loginStudent = async (student) => {
-    const response = await axios.post(`${API_URL}/login`,student,{withCredentials:true});
+    const response = await API.post("/login", student);
     return response.data;
 };
 
-export const getProfile = async() => {
-    const response = await axios.get(`${API_URL}/profile`,{withCredentials:true});
+// GET student profile
+export const getProfile = async () => {
+    const response = await API.get("/profile");
     return response.data;
-}
+};
+
+export default API;

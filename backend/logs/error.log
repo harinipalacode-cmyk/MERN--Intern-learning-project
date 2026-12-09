@@ -1,0 +1,9 @@
+{"error":"Cast to ObjectId failed for value \"`${studentId}`\" (type string) at path \"_id\" for model \"Student\"","level":"error","message":"Error updating student","timestamp":"2026-12-08T10:07:57.308Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:38:27.934Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:38:47.924Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:38:57.949Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:39:05.056Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:58:26.413Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T05:58:46.433Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T06:03:39.113Z"}
+{"error":"getaddrinfo ENOTFOUND ac-zt3whjw-shard-00-02.lkfslfq.mongodb.net","level":"error","message":"Error fetching students","timestamp":"2026-12-09T06:03:59.129Z"}

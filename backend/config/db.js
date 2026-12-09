@@ -1,4 +1,6 @@
+import dns from "node:dns";
 import mongoose from "mongoose";
+dns.setServers(["8.8.8.8","8.8.4.4"]);
 
 async function connectDB(){
     try{
@@ -8,7 +10,7 @@ async function connectDB(){
         console.log("Database connection failed");
         console.log(error.message);
 
-        process.exit(1);
+        throw error;
     }
 }
 
