@@ -1,211 +1,125 @@
-// import "dotenv/config";
-// import mongoose from "mongoose";
-// import request from "supertest";
-// import app from "../app.js";
-// import connectDB from "../config/db.js";
-
-// beforeAll(async() => {
-//     await connectDB();
-// });
-
-// afterAll(async () => {
-//     await mongoose.disconnect();
-// });
-
-
-// describe("Student API Testing", () => {
-
-//     test("GET /api/student should return success", async () => {
-
-//         const response = await request(app).get("/api/student");
-
-//         expect(response.status).toBe(200);
-//         expect(response.body.message).toBe("Hello, Students!");
-
-//     });
-//     test("GET /api/students should return 401", async () => {
-
-//         const response = await request(app).get("/api/students");
-
-//         expect(response.status).toBe(401);
-        
-//     });
-
-// });
-
-// const agent = request.agent(app);
-
-// let studentId;
-
-// const testStudent = {
-//     name: "test Student",
-//     email: " test@gmail.com",
-//     department: "Computer Science",
-//     age: 22,
-//     password: "test123",
-//     imageUrl:"imageUrl",
-//     imagePublicId: "imagePublicId"
-// };
-
-
-// beforeAll(async () => {
-//     await connectDB();
-
-//     const login = await agent
-//     .post("/api/students/login")
-//     .set("content-Type","application/json; charset=utf-8")
-//     .send({
-//         email: process.env.TEST_EMAIL,
-//         password: process.env.TEST_PASSWORD
-//     });
-
-//     console.log("Login status:",login.status);
-//     console.log("Login response:",login.body);
-    
-//     expect(login.status).toBe(200);
-// },30000);
-
-// afterAll(async () => {
-//     await mongoose.disconnect();
-// },10000);
-
-
-// describe("Student CRUD Testing", () => {
-//     test("POST - Add student",async () => {
-//         const response = await agent
-//         .post("/api/students")
-//         .send(testStudent);
-
-//         expect(response.status).toBe(201);
-//         expect(response.body.message).toBe("Student created successfully");
-
-//         studentId = response.body.student._id;
-//     })
-// })
-
+import { jest } from "@jest/globals";
 import request from "supertest";
 import app from "../app.js";
+
 import {
     connectTestDB,
     clearTestDB,
-    closeTestDB
+    closeTestDB,
+    createTestAdmin
 } from "./setup.js";
+
+jest.setTimeout(20000);
+
+let authCookie;
 
 beforeAll(async () => {
     await connectTestDB();
 });
 
-beforeEach(async()=> {
+beforeEach(async () => {
     await clearTestDB();
+
+    await createTestAdmin();
+
+    // Admin login
+    const loginResponse = await request(app)
+        .post("/api/students/login")
+        .send({
+            email: "admin@test.com",
+            password: "Admin@123"
+        });
+
+    expect(loginResponse.statusCode).toBe(200);
+
+    const cookies = loginResponse.headers["set-cookie"];
+
+    expect(cookies).toBeDefined();
+
+    authCookie = cookies[0].split(";")[0];
 });
 
-afterAll(async() => {
+afterAll(async () => {
     await closeTestDB();
 });
 
 describe("Student API Testing", () => {
-     
-    // testcase - 1
 
-    test("GET student", async () => {
+    const newStudent = {
+        name: "ria",
+        email: "ria@gmail.com",
+        department: "CSE",
+        age: 22,
+        role: "student"
+    };
+
+    test("GET students", async () => {
         const response = await request(app)
-          .get("/api/students");
+            .get("/api/students")
+            .set("Cookie", authCookie);
 
-          expect(response.statusCode).toBe(200);
+        expect(response.statusCode).toBe(200);
     });
 
-    // testcase - 2
-
-    test("POST student",async() => {
-        const newStudent = {
-            name:"Subbu",
-            email: "subbu@gmail.com",
-            department: "cse",
-            age: 20,
-            password:"subbu123",
-            imageUrl: "imageUrl",
-            imagePublicId:"imagePublicId"
-        };
-
+    test("POST student", async () => {
         const response = await request(app)
-        .post("/api/students")
-        .send(newStudent);
+            .post("/api/students")
+            .set("Cookie", authCookie)
+            .send({
+                ...newStudent,
+                password: "password123"
+            });
 
         expect(response.statusCode).toBe(201);
-        expect(response.body.message).toBe("Student created successfully")
-    })
+        expect(response.body.message).toBe("Student created successfully");
+        expect(response.body.student.email).toBe("ria@gmail.com");
+    });
 
-    // testcase -3
+    test("PUT student", async () => {
+        const createResponse = await request(app)
+            .post("/api/students")
+            .set("Cookie", authCookie)
+            .send({
+                ...newStudent,
+                password: "password123"
+            });
 
-    test("put student",async() => {
-        const newStudent = {
-            name:"Subbu",
-            email: "subbu@gmail.com",
-            department: "cse",
-            age: 20,
-            password:"subbu123",
-            imageUrl: "imageUrl",
-            imagePublicId:"imagePublicId"
-        };
+        expect(createResponse.statusCode).toBe(201);
 
-        const response = await request(app)
-        .post("/api/students")
-        .send(newStudent);
-
-        let studentId = response.body.student._id;
-
-        const updatedStudent = {
-            name:"Subbu",
-            email: "subbu@gmail.com",
-            department: "cse",
-            age: 21,
-            password:"subbu123",
-            imageUrl: "imageUrl",
-            imagePublicId:"imagePublicId"
-        }
-
-        const respon = await request(app) .put(`/api/students/${studentId}`)
-        .send(updatedStudent);
-
-        expect(respon.statusCode).toBe(200);
-        
-    })
-
-    // testcase - 4
-
-    test("delete student",async() => {
-        const newStudent = {
-            name:"Subbu",
-            email: "subbu@gmail.com",
-            department: "cse",
-            age: 20,
-            password:"subbu123",
-            imageUrl: "imageUrl",
-            imagePublicId:"imagePublicId"
-        };
+        const studentId = createResponse.body.student._id;
 
         const response = await request(app)
-        .post("/api/students")
-        .send(newStudent);
+            .put(`/api/students/${studentId}`)
+            .set("Cookie", authCookie)
+            .send({
+                name: "sam",
+                email: "sam@gmail.com",
+                department: "CSE",
+                age: 22
+            });
 
-        let studentId = response.body.student._id;
+       expect(response.statusCode).toBe(200);
+       expect(response.body.student.name).toBe("sam");
+    });
 
-        const updatedStudent = {
-            name:"Subbu",
-            email: "subbu@gmail.com",
-            department: "cse",
-            age: 21,
-            password:"subbu123",
-            imageUrl: "imageUrl",
-            imagePublicId:"imagePublicId"
-        }
+    test("DELETE student", async () => {
+        const createResponse = await request(app)
+            .post("/api/students")
+            .set("Cookie", authCookie)
+            .send({
+                ...newStudent,
+                password: "password123"
+            });
 
-        const respon = await request(app) .put(`/api/students/${studentId}`)
-        .send(updatedStudent);
+        expect(createResponse.statusCode).toBe(201);
 
-        expect(respon.statusCode).toBe(200);
-        
-    })
+        const studentId = createResponse.body.student._id;
 
+        const response = await request(app)
+            .delete(`/api/students/${studentId}`)
+            .set("Cookie", authCookie);
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body.message).toBe("Student deleted successfully");
+    });
 });
-

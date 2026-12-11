@@ -1,30 +1,56 @@
+
+import "dotenv/config";
+import dns from "node:dns";
 import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
+import Student from "../model/Student.js";
 
-export const connectTestDB = async() => {
+// Fix MongoDB Atlas DNS resolution
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
+export const connectTestDB = async () => {
     const mongoURI = process.env.MONGO_URI;
 
-    if(!mongoURI){
+    if (!mongoURI) {
         throw new Error("MONGO_URI is missing");
     }
 
-    await mongoose.connect(mongoURI,{
-        serverSelectionTimeoutMS: 10000
-    });
-    
-    console.log("Test database connected");
+    if (!process.env.JWT_SECRET) {
+        throw new Error("JWT_SECRET is missing");
+    }
+
+    await mongoose.connect(mongoURI);
+
+    console.log("Atlas Test Database Connected");
 };
 
-//clear test data
+// Clear students instead of dropping the entire database
+export const clearTestDB = async () => {
+    if (mongoose.connection.readyState === 1) {
+        await Student.deleteMany({});
+    }
+};
 
- export const clearTestDB = async () => {
-     await mongoose.connection.dropDatabase();
- };
+// Create admin with hashed password
+export const createTestAdmin = async () => {
+    const hashedPassword = await bcrypt.hash("Admin@123", 10);
 
+    const admin = await Student.create({
+        name: "Test Admin",
+        email: "admin@test.com",
+        department: "Computer Science",
+        age: 25,
+        password: hashedPassword,
+        role: "admin"
+    });
 
- // Disconnect after testing
+    return admin;
+};
 
- export const closeTestDB = async() => {
-    await mongoose.disconnect();
+export const closeTestDB = async () => {
+    if (mongoose.connection.readyState !== 0) {
+        await mongoose.connection.close();
+    }
+
     console.log("Test database disconnected");
- };
+};
